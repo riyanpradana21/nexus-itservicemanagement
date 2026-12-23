@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --color-navy-950: #0b1220;
+    --color-navy-900: #0f172a;
+    --color-navy-800: #1e293b;
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-800 antialiased;
+        background-image:
+            radial-gradient(ellipse at 12% 0%, rgb(219 234 254 / 0.32), transparent 34rem),
+            radial-gradient(ellipse at 100% 20%, rgb(224 231 255 / 0.24), transparent 30rem);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        @apply bg-blue-100 text-blue-950;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+    }
+}
+
+.nexus-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_18px_-8px_rgba(15,23,42,0.12)] transition-shadow duration-200;
+}
+
+.nexus-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-blue-600 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_10px_-4px_rgba(37,99,235,0.6)] transition duration-200 hover:-translate-y-px hover:from-blue-700 hover:to-blue-800 hover:shadow-[0_6px_14px_-5px_rgba(37,99,235,0.65)] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.nexus-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition duration-200 hover:-translate-y-px hover:border-slate-300 hover:bg-slate-50 hover:shadow-md;
+}
+
+.nexus-btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200/80 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition duration-200 hover:-translate-y-px hover:border-blue-300 hover:bg-blue-100;
+}
+
+.nexus-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_3px_9px_-3px_rgba(244,63,94,0.55)] transition duration-200 hover:-translate-y-px hover:bg-rose-700;
+}
+
+.nexus-input {
+    @apply block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm shadow-slate-900/[0.02] transition duration-150 placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-500/10;
+}
+
+.nexus-label {
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-slate-700;
+}
+
+.nexus-badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset;
+}
+
+.nexus-card table thead {
+    @apply bg-slate-50/80;
+}
+
+.nexus-card table tbody tr {
+    @apply transition-colors duration-150;
+}
+
+.nexus-card table tbody tr:hover {
+    @apply bg-blue-50/40;
+}
+
+.nexus-card table th {
+    @apply whitespace-nowrap;
+}
+
+.leaflet-container {
+    font-family: var(--font-sans);
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
